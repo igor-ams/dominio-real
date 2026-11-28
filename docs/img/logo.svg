@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100" role="img" aria-label="Logo do Domínio Real">
+  <defs>
+   <radialGradient id="lgIv" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe4c8"/></radialGradient>
+   <radialGradient id="lgHole" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#0a2436"/><stop offset="1" stop-color="#1b5f86"/></radialGradient>
+  </defs>
+  <circle cx="50" cy="52" r="46" fill="#0e3550"/>
+  <circle cx="50" cy="49" r="46" fill="#1b5f86"/>
+  <circle cx="50" cy="51" r="36" fill="#8a6b33"/>
+  <circle cx="50" cy="48" r="36" fill="url(#lgIv)" stroke="#a88647" stroke-width="2.5"/>
+  <g fill="url(#lgHole)"><rect x="40" y="58" width="9" height="9" rx="1"/><rect x="51" y="58" width="9" height="9" rx="1"/><rect x="40" y="69" width="9" height="9" rx="1"/><rect x="51" y="69" width="9" height="9" rx="1"/></g>
+  <g fill="#3b2a12" transform="translate(50 36) scale(1.75) translate(-12 -11)">
+   <path d="M11 1h2v2.2h2v2h-2V7h-2V5.2H9v-2h2z"/><path d="M3 9l4.5 3.8L12 7.5l4.5 5.3L21 9l-2 9H5z"/>
+  </g>
+  <path d="M26 59l8 6.5-8 6.5zM74 59l-8 6.5 8 6.5z" fill="#c2412d"/>
+ </svg>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domínio Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Domínio Real: variante de xadrez em que as peças empurram em vez de capturar.">
+<link rel="icon" href="docs/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+ <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Logo do Domínio Real">
+  <defs>
+   <radialGradient id="lgIv" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe4c8"/></radialGradient>
+   <radialGradient id="lgHole" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#0a2436"/><stop offset="1" stop-color="#1b5f86"/></radialGradient>
+  </defs>
+  <circle cx="50" cy="52" r="46" fill="#0e3550"/>
+  <circle cx="50" cy="49" r="46" fill="#1b5f86"/>
+  <circle cx="50" cy="51" r="36" fill="#8a6b33"/>
+  <circle cx="50" cy="48" r="36" fill="url(#lgIv)" stroke="#a88647" stroke-width="2.5"/>
+  <g fill="url(#lgHole)"><rect x="40" y="58" width="9" height="9" rx="1"/><rect x="51" y="58" width="9" height="9" rx="1"/><rect x="40" y="69" width="9" height="9" rx="1"/><rect x="51" y="69" width="9" height="9" rx="1"/></g>
+  <g fill="#3b2a12" transform="translate(50 36) scale(1.75) translate(-12 -11)">
+   <path d="M11 1h2v2.2h2v2h-2V7h-2V5.2H9v-2h2z"/><path d="M3 9l4.5 3.8L12 7.5l4.5 5.3L21 9l-2 9H5z"/>
+  </g>
+  <path d="M26 59l8 6.5-8 6.5zM74 59l-8 6.5 8 6.5z" fill="#c2412d"/>
+ </svg>
+ <h1>Domínio Real</h1>
+ <p>Variante de xadrez: empurre, não capture. Leve seu Rei até a última fileira adversária.</p>
+ <div class="by">Criado por <b>João Victor Ramos Floriano</b></div>
+</header>
+<div class="app">
+ <div id="board"><div id="win"><div class="box"><h3 id="wint"></h3><p id="winp" class="hint"></p><div class="btns" style="justify-content:center;margin-top:12px"><button id="wundo">Desfazer jogada</button><button class="pri" id="wnew">Novo jogo</button></div></div></div></div>
+ <aside>
+  <div class="card">
+   <div class="turn"><span class="chip L" id="tchip"></span><span id="tname">Vez das Claras</span></div>
+   <p class="hint" id="hint"></p>
+   <div class="btns" style="margin-top:12px">
+    <button class="pri" id="bend" disabled>Encerrar turno</button>
+    <button id="bcancel" disabled>Cancelar</button>
+    <button id="bundo">Desfazer</button>
+    <button id="bnew">Novo jogo</button>
+   </div>
+  </div>
+  <div class="card">
+   <h2>Modo de jogo</h2>
+   <label class="fld">Adversário <select id="sMode"><option value="pvp">Outra pessoa (mesmo aparelho)</option><option value="bot">Computador</option></select></label>
+   <div id="botOpts">
+    <label class="fld">Computador joga com <select id="sBotCol"><option value="D">Escuras</option><option value="L">Claras (começa)</option></select></label>
+    <label class="fld">Dificuldade <select id="sLevel"><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil (pensa até 2 s)</option></select></label>
+    <p class="hint" id="botStat" style="font-size:14px;margin-top:8px"></p>
+   </div>
+  </div>
+  <div class="card info" id="info"><h3>Nenhuma peça selecionada</h3><p class="hint" style="margin:0">Clique numa peça sua para ver o que ela faz.</p></div>
+  <div class="card"><h2>Fora do jogo</h2><div class="tray" id="trayL"></div><div class="tray" id="trayD"></div></div>
+  <div class="card">
+   <h2>Opções</h2>
+   <label class="opt"><input type="checkbox" id="oAlly"> <span>Mago pode controlar peças aliadas (além das inimigas)</span></label>
+   <label class="opt"><input type="checkbox" id="oDist"> <span><b>Empurrão à distância:</b> quando o Empurrador ou o Rei empurra uma peça que anda e depois esbarra numa peça da fileira inicial, a regra anti-defensiva também vale (a peça da fileira inicial é expulsa)</span></label>
+   <label class="opt"><input type="checkbox" id="oPrev" checked> <span>Prévia do empurrão ao passar o mouse sobre o alvo</span></label>
+   <label class="opt"><input type="checkbox" id="oNames" checked> <span>Mostrar nomes nas peças</span></label>
+  </div>
+  <div class="card"><h2>Histórico</h2><ol id="log"></ol></div>
+  <div class="card rules"><details><summary>Regras completas</summary>
+   <ul>
+    <li><b>Objetivo:</b> levar seu Rei até a última fileira do adversário.</li>
+    <li><b>Turno:</b> escolha uma peça; ela pode andar e depois agir (ambos opcionais, nessa ordem). Agir sem andar também vale.</li>
+    <li><b>Movimento:</b> nenhuma peça pula outras nem entra/atravessa os buracos. Cavalo e Rainha andam em linha reta; Barreira e Arqueiro podem virar no caminho.</li>
+    <li><b>Empurrão:</b> só em peças inimigas, na direção oposta a quem empurra (diagonal vale). Se a casa de trás estiver ocupada, o empurrão é bloqueado.</li>
+    <li>Peça empurrada para o buraco (4 casas azuis) ou para fora do tabuleiro é eliminada.</li>
+    <li><b>Anti-defensiva:</b> se a peça empurrada esbarraria numa peça que está na fileira inicial do próprio dono (1ª/8ª), essa peça é expulsa e a empurrada ocupa o lugar dela. Isso vale quando a colisão é imediata (a peça empurrada ainda não andou).</li>
+    <li><b>Empurrão à distância (opção):</b> no jogo padrão, se o Empurrador ou o Rei empurra uma peça que anda e só depois esbarra numa peça da fileira inicial, a peça da fileira inicial continua viva e a empurrada para na última casa livre. Com a opção ligada, a regra anti-defensiva vale também nesse caso.</li>
+    <li><b>Rei:</b> não morre. Se cair no buraco, for jogado para fora ou expulso, volta à casa livre mais próxima da sua casa inicial.</li>
+    <li><b>Barreira:</b> anda até 2 casas, não empurra e não pode ser empurrada, expulsa ou controlada.</li>
+    <li><b>Invasor</b> anda 1, empurra 1. <b>Cavalo</b> anda até 3, empurra 1. <b>Rainha</b> anda quanto quiser, empurra 1.</li>
+    <li><b>Empurrador</b> anda 1; empurra a peça adjacente até esbarrar em outra ou cair para fora.</li>
+    <li><b>Rei</b> anda 1; empurra a peça adjacente 2 casas (ou até esbarrar).</li>
+    <li><b>Arqueiro</b> anda até 2; empurra 1 casa uma peça a exatamente 2 casas em linha reta (atira por cima). Uma vez a cada 2 turnos.</li>
+    <li><b>Mago</b> anda 1; move uma peça inimiga adjacente até 3 casas em passos livres, podendo virar no caminho, sem pular peças (pode jogá-la no buraco ou para fora). Uma vez a cada 2 turnos.</li>
+   </ul></details></div>
+ </aside>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
