@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="https://igor-ams.github.io/dominio-real/"><b>▶ Jogar online</b></a>
+</p>
+
+<p align="center">
   <img src="docs/img/screenshot.png" width="760" alt="Tela do jogo">
 </p>
 
@@ -48,7 +52,7 @@ O jogo é um site estático, feito só com HTML, CSS e JavaScript, sem instalaç
 |---|---|
 | **Arquivo único** | Abra [`dist/dominio-real.html`](dist/dominio-real.html) no navegador. É o jogo inteiro num arquivo só, fácil de mandar por mensagem. |
 | **Pasta do projeto** | Abra [`index.html`](index.html) no navegador. |
-| **Online** | Publique no GitHub Pages (veja [abaixo](#publicando-no-github-pages)). |
+| **Online** | Acesse **https://igor-ams.github.io/dominio-real/** |
 
 Os modos de jogo são **2 jogadores no mesmo aparelho** e **contra o computador**, com três dificuldades.
 
